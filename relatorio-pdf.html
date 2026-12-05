@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Proposta de Melhoria — SIA | Clínica Vet Modelo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ---- BASE ---- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{
+    font-family:'Inter',-apple-system,sans-serif;
+    background:#fff;
+    color:#111;
+    font-size:13px;
+    line-height:1.55;
+    padding:0;
+  }
+
+  /* ---- PRINT SETTINGS ---- */
+  @page{
+    size:A4;
+    margin:18mm 16mm 16mm 16mm;
+  }
+
+  @media print{
+    body{background:#fff;font-size:12px}
+    .no-print{display:none!important}
+    .page-break{page-break-before:always}
+    a{color:inherit;text-decoration:none}
+  }
+
+  /* ---- PRINT BUTTON ---- */
+  .print-bar{
+    position:fixed;bottom:20px;right:20px;z-index:999;
+    display:flex;gap:8px;
+  }
+  .btn-print{
+    background:#007AFF;color:white;border:none;
+    padding:10px 20px;border-radius:10px;font-size:13px;
+    font-weight:600;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 14px rgba(0,122,255,0.3);
+  }
+  .btn-print:hover{background:#0056CC}
+
+  /* ---- LAYOUT ---- */
+  .page{
+    max-width:780px;
+    margin:0 auto;
+    padding:36px 40px 40px;
+  }
+
+  /* ---- HEADER ---- */
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-bottom:20px;
+    border-bottom:2px solid #007AFF;
+    margin-bottom:28px;
+  }
+  .header-left h1{
+    font-size:22px;font-weight:700;letter-spacing:-0.5px;
+    color:#111;line-height:1.2;margin-bottom:4px;
+  }
+  .header-left p{font-size:12px;color:#666;margin-top:3px}
+  .header-badge{
+    background:#007AFF;color:white;
+    padding:6px 14px;border-radius:8px;
+    font-size:11px;font-weight:600;letter-spacing:0.3px;
+    white-space:nowrap;margin-top:2px;
+  }
+
+  /* ---- SECTION TITLE ---- */
+  h2{
+    font-size:12px;font-weight:700;letter-spacing:0.8px;
+    text-transform:uppercase;color:#007AFF;
+    margin:24px 0 10px;display:flex;align-items:center;gap:8px;
+  }
+  h2::after{content:'';flex:1;height:1px;background:#E5E5EA}
+
+  /* ---- KPI GRID ---- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+  .kpi{
+    border:1px solid #E5E5EA;border-radius:10px;
+    padding:12px 14px;text-align:center;
+  }
+  .kpi-val{font-size:22px;font-weight:700;letter-spacing:-0.8px;line-height:1}
+  .kpi-lbl{font-size:10.5px;color:#636366;margin-top:3px;line-height:1.3}
+  .kpi.red  .kpi-val{color:#FF3B30}
+  .kpi.orange .kpi-val{color:#FF9500}
+  .kpi.blue .kpi-val{color:#007AFF}
+
+  /* ---- MELHORIA CARD ---- */
+  .m-card{
+    border:1px solid #E5E5EA;border-radius:12px;
+    margin-bottom:14px;overflow:hidden;
+  }
+  .m-head{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 14px;background:#F9F9FB;
+    border-bottom:1px solid #E5E5EA;
+  }
+  .m-num{
+    width:24px;height:24px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-weight:700;font-size:12px;flex-shrink:0;
+  }
+  .m-title{font-size:13px;font-weight:600;color:#111}
+  .m-body{padding:14px}
+
+  /* ---- PROBLEMA / SOLUÇÃO ---- */
+  .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .ps-box{padding:10px 12px;border-radius:8px}
+  .ps-box.p{background:#FFF1F0;border:1px solid rgba(255,59,48,0.15)}
+  .ps-box.s{background:#F0FFF4;border:1px solid rgba(52,199,89,0.2)}
+  .ps-lbl{font-size:9px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px}
+  .ps-box.p .ps-lbl{color:#FF3B30}
+  .ps-box.s .ps-lbl{color:#34C759}
+  .ps-txt{font-size:12px;color:#333;line-height:1.45}
+
+  /* ---- RESULTADO ROW ---- */
+  .result{
+    display:flex;align-items:center;gap:8px;
+    margin-top:10px;
+  }
+  .r-box{
+    flex:1;padding:8px 12px;border-radius:8px;
+    font-size:12px;font-weight:500;text-align:center;
+  }
+  .r-box.b{background:#FFF1F0;color:#C0241B}
+  .r-box.a{background:#F0FFF4;color:#1a8a37}
+  .r-arr{color:#AEAEB2;font-size:16px;flex-shrink:0}
+
+  /* ---- IMPACT TABLE ---- */
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{
+    padding:7px 12px;text-align:left;
+    font-size:10px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;
+    color:#AEAEB2;background:#F9F9FB;border-bottom:1px solid #E5E5EA;
+  }
+  td{padding:9px 12px;border-bottom:1px solid #F2F2F7;color:#333;vertical-align:middle}
+  tr:last-child td{border:none}
+  .tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:10.5px;font-weight:600}
+  .tag-r{background:rgba(255,59,48,0.1);color:#C0241B}
+  .tag-g{background:rgba(52,199,89,0.1);color:#1a8a37}
+
+  /* ---- STEPS INLINE ---- */
+  .flow{display:flex;align-items:center;gap:0;margin:10px 0 4px;overflow:hidden}
+  .f-step{flex:1;text-align:center;position:relative;padding:0 2px}
+  .f-step:not(:last-child)::after{
+    content:'→';position:absolute;right:-6px;top:50%;
+    transform:translateY(-50%);color:#AEAEB2;font-size:11px;
+  }
+  .f-dot{
+    width:28px;height:28px;border-radius:50%;margin:0 auto 4px;
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-size:10px;font-weight:700;
+  }
+  .f-lbl{font-size:9.5px;color:#636366;line-height:1.3}
+
+  /* ---- TECH ROW ---- */
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .pill{
+    padding:3px 10px;border-radius:20px;font-size:11px;
+    background:#F2F2F7;color:#333;border:1px solid #E5E5EA;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer{
+    margin-top:28px;padding-top:14px;border-top:1px solid #E5E5EA;
+    display:flex;justify-content:space-between;
+    font-size:10.5px;color:#AEAEB2;
+  }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON (desaparece no PDF) -->
+<div class="print-bar no-print">
+  <button class="btn-print" onclick="window.print()">Salvar como PDF &darr;</button>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Proposta de Melhoria — SIA</h1>
+      <p>Clínica Vet Modelo &nbsp;·&nbsp; Sirius — Processo Seletivo 2026</p>
+      <p style="margin-top:2px;font-size:11px;color:#AEAEB2">Dados fictícios — somente para demonstração</p>
+    </div>
+    <div class="header-badge">Dezembro 2026</div>
+  </div>
+
+  <!-- IDEIA CENTRAL -->
+  <div style="background:#F0F6FF;border-left:3px solid #007AFF;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:24px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#007AFF;margin-bottom:6px">A ideia central</div>
+    <p style="font-size:13px;color:#1C1C1E;line-height:1.6;font-weight:500">A clínica perde dinheiro quando um contato com o tutor fica sem acompanhamento. As três melhorias atacam três momentos em que isso acontece.</p>
+    <p style="font-size:12.5px;color:#3A3A3C;line-height:1.6;margin-top:8px">Hoje a recepção depende da memória para lembrar quem recebeu orçamento, quem tem consulta marcada e quem precisa vacinar. A proposta é o SIA fazer esse acompanhamento sozinho, no momento certo, e mostrar na tela o que está parado.</p>
+  </div>
+
+  <!-- DIAGNÓSTICO -->
+  <h2>Diagnóstico — situação atual</h2>
+  <div class="kpi-grid">
+    <div class="kpi red"><div class="kpi-val">40%</div><div class="kpi-lbl">Orçamentos que viram agendamentos</div></div>
+    <div class="kpi red"><div class="kpi-val">38%</div><div class="kpi-lbl">Taxa de retorno vacinal</div></div>
+    <div class="kpi orange"><div class="kpi-val">12%</div><div class="kpi-lbl">Taxa de faltas (≈74 / mês)</div></div>
+    <div class="kpi blue"><div class="kpi-val">R$185k</div><div class="kpi-lbl">Faturamento médio mensal</div></div>
+    <div class="kpi blue"><div class="kpi-val">1.400</div><div class="kpi-lbl">Conversas WhatsApp / mês</div></div>
+    <div class="kpi orange"><div class="kpi-val">2.650</div><div class="kpi-lbl">Tutores inativos (de 3.800)</div></div>
+  </div>
+
+  <!-- MELHORIAS -->
+  <h2>Três melhorias propostas</h2>
+
+  <!-- M1 -->
+  <div class="m-card">
+    <div class="m-head">
+      <div class="m-num" style="background:#007AFF">1</div>
+      <div class="m-title">Recuperação automática de orçamentos</div>
+    </div>
+    <div class="m-body">
+      <div class="ps">
+        <div class="ps-box p">
+          <div class="ps-lbl">Problema</div>
+          <div class="ps-txt">60% dos orçamentos ficam sem resposta. Não há rastreamento nem acompanhamento.</div>
+        </div>
+        <div class="ps-box s">
+          <div class="ps-lbl">Solução</div>
+          <div class="ps-txt">Painel com funil de status, lembretes automáticos e simulação do WhatsApp.</div>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="f-step"><div class="f-dot" style="background:#007AFF">1</div><div class="f-lbl">Orçamento<br>enviado</div></div>
+        <div class="f-step"><div class="f-dot" style="background:#AF52DE">2</div><div class="f-lbl">24h sem<br>resposta</div></div>
+        <div class="f-step"><div class="f-dot" style="background:#AF52DE">3</div><div class="f-lbl">72h sem<br>resposta</div></div>
+        <div class="f-step"><div class="f-dot" style="background:#FF9500">4</div><div class="f-lbl">7 dias sem<br>resposta</div></div>
+        <div class="f-step"><div class="f-dot" style="background:#34C759">5</div><div class="f-lbl">Agendamento<br>confirmado</div></div>
+      </div>
+      <div class="result">
+        <div class="r-box b">Hoje: 40% de conversão</div>
+        <div class="r-arr">→</div>
+        <div class="r-box a">Estimativa: 55–60% com acompanhamento ativo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 -->
+  <div class="m-card">
+    <div class="m-head">
+      <div class="m-num" style="background:#34C759">2</div>
+      <div class="m-title">Confirmação inteligente de consultas</div>
+    </div>
+    <div class="m-body">
+      <div class="ps">
+        <div class="ps-box p">
+          <div class="ps-lbl">Problema</div>
+          <div class="ps-txt">12% de faltas (≈74/mês) = ~R$22.200 de receita perdida mensalmente.</div>
+        </div>
+        <div class="ps-box s">
+          <div class="ps-lbl">Solução</div>
+          <div class="ps-txt">Lembretes automáticos em 48h, 24h e 2h com botões de confirmar, reagendar e cancelar.</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="r-box b">Hoje: 74 faltas / mês (~R$22.200 perdidos)</div>
+        <div class="r-arr">→</div>
+        <div class="r-box a">Estimativa: −50% de faltas → +R$11.100 / mês recuperado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 -->
+  <div class="m-card">
+    <div class="m-head">
+      <div class="m-num" style="background:#AF52DE">3</div>
+      <div class="m-title">Painel de acompanhamento vacinal</div>
+    </div>
+    <div class="m-body">
+      <div class="ps">
+        <div class="ps-box p">
+          <div class="ps-lbl">Problema</div>
+          <div class="ps-txt">Apenas 38% dos pets retornam para vacinação. Sem visibilidade das vacinas vencidas, a clínica perde receita recorrente.</div>
+        </div>
+        <div class="ps-box s">
+          <div class="ps-lbl">Solução</div>
+          <div class="ps-txt">Alertas de vacinas atrasadas e próximas do vencimento, estimativa de receita potencial e notificação direta ao tutor.</div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="r-box b">Hoje: 38% de retorno vacinal</div>
+        <div class="r-arr">→</div>
+        <div class="r-box a">Estimativa: 60–65% de retorno com painel ativo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACTO -->
+  <h2>Impacto estimado</h2>
+  <div class="m-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Melhoria</th>
+          <th>Hoje</th>
+          <th>Com a melhoria</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Recuperação de orçamentos</td>
+          <td><span class="tag tag-r">40%</span></td>
+          <td><span class="tag tag-g">55–60%</span></td>
+          <td>+R$27.750 / mês estimado</td>
+        </tr>
+        <tr>
+          <td>Confirmação de consultas</td>
+          <td><span class="tag tag-r">12% faltas</span></td>
+          <td><span class="tag tag-g">~6% faltas</span></td>
+          <td>+R$11.100 / mês recuperado</td>
+        </tr>
+        <tr>
+          <td>Painel vacinal</td>
+          <td><span class="tag tag-r">38% retorno</span></td>
+          <td><span class="tag tag-g">60–65%</span></td>
+          <td>Receita recorrente recuperada</td>
+        </tr>
+        <tr style="font-weight:600;background:#F9F9FB">
+          <td>Impacto combinado</td>
+          <td><span class="tag tag-r">R$185k atual</span></td>
+          <td><span class="tag tag-g">R$220–230k</span></td>
+          <td>+R$35–45k / mês</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TECNOLOGIA -->
+  <h2>Tecnologia utilizada</h2>
+  <div class="pills">
+    <span class="pill">HTML5</span>
+    <span class="pill">CSS3 (Apple-style)</span>
+    <span class="pill">JavaScript ES6+</span>
+    <span class="pill">Chart.js 4.4</span>
+    <span class="pill">SVG Icons (Lucide)</span>
+    <span class="pill">LocalStorage</span>
+    <span class="pill">Zero backend</span>
+    <span class="pill">Funciona offline</span>
+  </div>
+  <p style="font-size:11.5px;color:#636366;margin-top:10px">O protótipo funciona ao abrir o arquivo <code style="background:#F2F2F7;padding:1px 5px;border-radius:4px">index.html</code> diretamente no navegador. Nenhuma instalação ou servidor necessário.</p>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Proposta de Melhoria — SIA / Sirius &nbsp;·&nbsp; Dezembro 2026</span>
+    <span>Dados fictícios — somente para demonstração</span>
+  </div>
+
+</div>
+</body>
+</html>
